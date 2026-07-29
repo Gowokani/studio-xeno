@@ -1,66 +1,35 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import { getAllData } from '@/lib/data'
+import Navbar from './components/Navbar/Navbar';
+import Hero from './components/Hero/Hero';
+import Services from './components/Services/Services';
+import Portfolio from './components/Portfolio/Portfolio';
+import Showreel from './components/Showreel/Showreel';
+import Process from './components/Process/Process';
+import About from './components/About/About';
+import Testimonials from './components/Testimonials/Testimonials';
+import CTASection from './components/CTA/CTASection';
+import Contact from './components/Contact/Contact';
+import Footer from './components/Footer/Footer';
 
-export default function Home() {
+export default async function Home() {
+  let data = null
+  try {
+    data = await getAllData()
+  } catch {}
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.js file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <main>
+      <Navbar links={data?.navigationLinks} />
+      <Hero studio={data?.studio} />
+      <Services services={data?.services} />
+      <Portfolio projects={data?.portfolioProjects} />
+      <Showreel studio={data?.studio} />
+      <Process steps={data?.processSteps} />
+      <About strengths={data?.strengths} />
+      <Testimonials testimonials={data?.testimonials} clients={data?.clients} />
+      <CTASection />
+      <Contact />
+      <Footer studio={data?.studio} socialLinks={data?.socialLinks} />
+    </main>
   );
 }

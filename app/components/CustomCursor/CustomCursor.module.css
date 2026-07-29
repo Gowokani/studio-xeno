@@ -1,0 +1,21 @@
+.cursor {
+  position: fixed;
+  width: 12px; height: 12px;
+  background: rgba(200,200,200,0.7);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.05s, width 0.2s, height 0.2s, background 0.2s;
+  mix-blend-mode: screen;
+}
+.cursorRing {
+  position: fixed;
+  width: 40px; height: 40px;
+  border: 1px solid rgba(200,200,200,0.2);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: transform 0.12s cubic-bezier(0.23,1,0.32,1), width 0.3s, height 0.3s, border-color 0.3s;
+}

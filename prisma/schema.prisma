@@ -1,0 +1,146 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Studio {
+  id                    Int              @id @default(autoincrement())
+  name                  String
+  tagline               String
+  description           String
+  email                 String
+  location              String
+  statsProjectsDelivered String
+  statsGlobalClients    String
+  statsYearsExperience  String
+  copyrightYear         Int
+  showreelDuration      String
+  showreelLabel         String
+  showreelVideoUrl      String             @default("")
+  createdAt             DateTime           @default(now())
+  updatedAt             DateTime           @updatedAt
+
+  navigationLinks NavigationLink[]
+  socialLinks     SocialLink[]
+  services        Service[]
+  portfolioProjects PortfolioProject[]
+  processSteps    ProcessStep[]
+  strengths       Strength[]
+  testimonials    Testimonial[]
+  clients         Client[]
+  contactSubmissions ContactSubmission[]
+}
+
+model NavigationLink {
+  id        Int      @id @default(autoincrement())
+  studioId  Int
+  label     String
+  href      String
+  sortOrder Int
+  isCta     Boolean  @default(false)
+
+  studio Studio @relation(fields: [studioId], references: [id], onDelete: Cascade)
+}
+
+model SocialLink {
+  id        Int      @id @default(autoincrement())
+  studioId  Int
+  platform  String
+  url       String
+  sortOrder Int
+
+  studio Studio @relation(fields: [studioId], references: [id], onDelete: Cascade)
+}
+
+model Service {
+  id        Int      @id @default(autoincrement())
+  studioId  Int
+  sortOrder Int
+  icon      String
+  label     String
+  name      String
+  desc      String
+  tags      String
+
+  studio Studio @relation(fields: [studioId], references: [id], onDelete: Cascade)
+}
+
+model PortfolioProject {
+  id          Int      @id @default(autoincrement())
+  studioId    Int
+  slug        String   @unique
+  category    String
+  label       String
+  title       String
+  emoji       String
+  desc        String
+  breakdown   String
+  tools       String
+  toolsDisplay String
+  bgClass     String
+  sortOrder   Int
+  createdAt   DateTime @default(now())
+
+  studio Studio @relation(fields: [studioId], references: [id], onDelete: Cascade)
+}
+
+model ProcessStep {
+  id        Int      @id @default(autoincrement())
+  studioId  Int
+  sortOrder Int
+  icon      String
+  title     String
+  desc      String
+
+  studio Studio @relation(fields: [studioId], references: [id], onDelete: Cascade)
+}
+
+model Strength {
+  id        Int      @id @default(autoincrement())
+  studioId  Int
+  sortOrder Int
+  icon      String
+  title     String
+  sub       String
+
+  studio Studio @relation(fields: [studioId], references: [id], onDelete: Cascade)
+}
+
+model Testimonial {
+  id           Int      @id @default(autoincrement())
+  studioId     Int
+  sortOrder    Int
+  stars        String
+  text         String
+  avatarLetter String
+  authorName   String
+  authorRole   String
+
+  studio Studio @relation(fields: [studioId], references: [id], onDelete: Cascade)
+}
+
+model Client {
+  id        Int      @id @default(autoincrement())
+  studioId  Int
+  name      String
+  sortOrder Int
+
+  studio Studio @relation(fields: [studioId], references: [id], onDelete: Cascade)
+}
+
+model ContactSubmission {
+  id          Int      @id @default(autoincrement())
+  studioId    Int
+  name        String
+  email       String
+  projectType String
+  budgetRange String
+  message     String
+  read        Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
+  studio Studio @relation(fields: [studioId], references: [id], onDelete: Cascade)
+}
